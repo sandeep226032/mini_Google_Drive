@@ -20,9 +20,24 @@ process.on('uncaughtException', (err) => {
 const app = express();
 
 // Middlewares
+const allowedOrigins = [
+    
+    process.env.CLIENT_URL,
+    process.env.CLIENT_PROD_URL
+  
+    
+];
+
+// Configure CORS
 app.use(cors({
-  origin: 'https://mini-google-drive-indol.vercel.app/login',
-  credentials: true
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    credentials: true
 }));
 app.use(cookieParser());
 app.use(morgan('dev'));
