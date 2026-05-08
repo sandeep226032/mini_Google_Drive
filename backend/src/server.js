@@ -21,7 +21,7 @@ const app = express();
 
 // Middlewares
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: 'https://mini-google-drive-indol.vercel.app/login',
   credentials: true
 }));
 app.use(cookieParser());
